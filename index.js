@@ -1036,21 +1036,21 @@ document.addEventListener('DOMContentLoaded', () => {
     const size = packageDimension.value;
     const speed = deliverySpeed.value;
 
-    let base = 4.00;
-    if (size === 'envelope') base = 3.00;
-    else if (size === 'medium') base = 5.50;
-    else if (size === 'large') base = 9.00;
+    let base = 4.00 * 83;
+    if (size === 'envelope') base = 3.00 * 83;
+    else if (size === 'medium') base = 5.50 * 83;
+    else if (size === 'large') base = 9.00 * 83;
 
-    const weightCharge = Math.max(0, (weight - 1) * 0.75);
+    const weightCharge = Math.max(0, (weight - 1) * 0.75) * 83;
     base += weightCharge;
 
-    let distanceSurcharge = 2.00;
+    let distanceSurcharge = 2.00 * 83;
     if (pick === drop) {
-      distanceSurcharge = 1.00;
+      distanceSurcharge = 1.00 * 83;
     } else if ((pick === 'harbor' && drop === 'suburbs') || (pick === 'suburbs' && drop === 'harbor')) {
-      distanceSurcharge = 4.50;
+      distanceSurcharge = 4.50 * 83;
     } else {
-      distanceSurcharge = 2.75;
+      distanceSurcharge = 2.75 * 83;
     }
 
     let multiplier = 1.0;
@@ -1067,10 +1067,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const subtotal = base + distanceSurcharge;
     const finalTotal = subtotal * multiplier;
 
-    quoteBase.innerText = `$${base.toFixed(2)}`;
-    quoteDist.innerText = `$${distanceSurcharge.toFixed(2)}`;
-    quotePrice.innerText = `$${finalTotal.toFixed(2)}`;
-    quoteTotal.innerText = `$${finalTotal.toFixed(2)}`;
+    quoteBase.innerText = `₹${base.toFixed(2)}`;
+    quoteDist.innerText = `₹${distanceSurcharge.toFixed(2)}`;
+    quotePrice.innerText = `₹${finalTotal.toFixed(2)}`;
+    quoteTotal.innerText = `₹${finalTotal.toFixed(2)}`;
     quoteEta.innerText = etaLabel;
 
     calcResultsBox.classList.add('active');
